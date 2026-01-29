@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Triage Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Security Triage Tool</h1>
+        <p>Analyze a hash, URL, or IP address.</p>
+
+        <form method="post">
+            <label>Indicator Type:</label><br>
+            <select name="indicator">
+                <option value="hash">File Hash</option>
+                <option value="url">URL</option>
+                <option value="ip">IP Address</option>
+            </select>
+            <br><br>
+
+            <label>Value:</label><br>
+            <input type="text" name="value" size="60" required>
+            <br><br>
+
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+            <hr>
+            <h3>Analysis Result</h3>
+            <p><strong>Indicator:</strong> {{ result.indicator }}</p>
+            <p><strong>Value:</strong> {{ result.value }}</p>
+            <p><strong>Risk Level:</strong> {{ result.risk }}</p>
+            <p><strong>Reason:</strong> {{ result.explanation }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+
